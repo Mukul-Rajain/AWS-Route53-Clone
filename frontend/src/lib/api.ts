@@ -1,6 +1,6 @@
 import { AuthResponse, User, HostedZone, DnsRecord } from './types';
 
-const BASE_URL = 'http://localhost:8000';
+const BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
 
 function getHeaders() {
   const token = localStorage.getItem('token');
