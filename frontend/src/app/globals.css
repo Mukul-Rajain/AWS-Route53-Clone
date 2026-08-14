@@ -1,0 +1,152 @@
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #f2f3f3; /* AWS console light grey background */
+}
+/* Cloudscape's applyMode() toggles a `.awsui-dark-mode` class on <body>
+   (not a data-attribute), so theme-conditional rules must key off that. */
+body.awsui-dark-mode {
+  background-color: #0f1b2a;
+}
+
+/* ── AWS-style orange "Create" button via CSS variables ── */
+:root {
+  --color-background-button-primary-default: #ec7211;
+  --color-background-button-primary-hover: #eb5f07;
+  --color-background-button-primary-active: #df5804;
+  --color-border-button-primary-default: #ec7211;
+  --color-border-button-primary-hover: #eb5f07;
+}
+
+.aws-orange-btn,
+.aws-orange-btn button,
+html .awsui-button.aws-orange-btn,
+html .awsui-button.aws-orange-btn button,
+.aws-orange-btn [class*="button"] {
+  background-color: #ec7211 !important;
+  color: #16191f !important; /* Black text for AWS orange buttons */
+  border-color: #ec7211 !important;
+}
+.aws-orange-btn:hover,
+.aws-orange-btn button:hover,
+html .awsui-button.aws-orange-btn:hover,
+html .awsui-button.aws-orange-btn button:hover,
+.aws-orange-btn [class*="button"]:hover {
+  background-color: #eb5f07 !important;
+  border-color: #eb5f07 !important;
+  color: #16191f !important;
+}
+
+/* Breadcrumb bar styling to make it its own section (second header).
+   Pinned directly below the top nav so it stays visible on scroll,
+   matching the AWS console where the sidebar-toggle/breadcrumb row
+   is a fixed part of the header, not part of the scrolling content. */
+[class*="awsui_breadcrumbs_"] {
+  border-bottom: 1px solid #eaeded;
+  padding-bottom: 4px;
+  margin-bottom: 8px;
+  position: sticky;
+  top: 77px;
+  z-index: 1001;
+  background-color: #ffffff;
+}
+body.awsui-dark-mode [class*="awsui_breadcrumbs_"] {
+  border-bottom: 1px solid #414d5c;
+  background-color: #0f1b2a;
+}
+
+/* Hide native Cloudscape circular navigation toggle to only use our custom inline one */
+[class*="awsui_navigation-toggle_"] {
+  display: none !important;
+}
+
+/* Account Pill styling for the Top Nav — rendered as a floating popover
+   that overlaps the top edge of the nav bar (appears slightly cut off). */
+.account-pill {
+  background-color: #16191f;
+  border: 1px solid #414d5c;
+  padding: 6px 10px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  position: relative;
+  top: -20px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+  z-index: 1010;
+}
+body:not(.awsui-dark-mode) .account-pill {
+  background-color: #f2f3f3;
+  border: 1px solid #eaeded;
+  color: #16191f;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+}
+
+#top-nav {
+  background-color: #232f3e;
+}
+/* Cloudscape centers the search slot within its allocated flex space by
+   default, which leaves a large empty gap between the logo and the search
+   box. Left-align it instead so it sits right after the logo, like the
+   real AWS console. (Alignment only — doesn't affect measured widths, so
+   it's safe unlike overriding max-width, which breaks the responsive
+   collapse logic.) */
+#top-nav [class*="awsui_inputs_"] {
+  justify-content: flex-start !important;
+}
+#top-nav [class*="top-navigation"] {
+  background-color: #232f3e !important;
+}
+#top-nav [class*="top-navigation"] * {
+  color: #fff;
+}
+body:not(.awsui-dark-mode) #top-nav input {
+  color: #000 !important;
+}
+body.awsui-dark-mode #top-nav input {
+  color: #fff !important;
+}
+
+/* ── AWS Console Footer ── */
+.aws-console-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  background-color: #232f3e;
+  padding: 6px 20px;
+  font-size: 12px;
+  color: #aab7b8;
+  z-index: 1000;
+}
+
+.aws-footer-left,
+.aws-footer-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.aws-footer-link {
+  color: #aab7b8;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.15s ease;
+}
+
+.aws-footer-link:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.aws-footer-text {
+  color: #687078;
+  white-space: nowrap;
+}
+
+.aws-footer-icon {
+  font-size: 10px;
+  margin-right: 2px;
+}
