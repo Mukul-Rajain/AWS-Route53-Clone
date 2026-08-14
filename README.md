@@ -2,6 +2,13 @@
 
 A functional clone of the AWS Route53 web application with a 1:1 UI/UX match using [Cloudscape Design System](https://cloudscape.design/).
 
+## Live Demo
+
+- **App**: https://aws-route53-clone-chi.vercel.app (login: `admin` / `admin`)
+- **API**: https://aws-route53-clone-api.onrender.com/docs
+
+> The backend is hosted on Render's free tier, which spins down after inactivity — the first request after idle may take ~30-60s to wake up.
+
 ## Tech Stack
 
 | Layer    | Technology                                  |
